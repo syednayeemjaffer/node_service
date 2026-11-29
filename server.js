@@ -10,6 +10,7 @@ const { connectRedis } = require("./config/redis");
 const authRoutes = require("./routes/auth.routes");
 const productRoutes = require("./routes/product.routes");
 const orderRoutes = require("./routes/order.routes");
+const requestLogger = require("./middleware/request-logger.middleware");
 const {
   notFound,
   errorHandler,
@@ -18,6 +19,7 @@ const {
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 
+app.use(requestLogger);
 app.use(helmet());
 
 app.use(

@@ -2,7 +2,6 @@ const { verifyAccessToken } = require("../utils/tokens");
 
 const authenticate = (req, res, next) => {
   const authorization = req.headers.authorization;
-
   if (!authorization?.startsWith("Bearer ")) {
     return res.status(401).json({
       success: false,
@@ -26,6 +25,7 @@ const authenticate = (req, res, next) => {
     };
     next();
   } catch (error) {
+    console.error(`Access token verification failed: ${error.name}`);
     return res.status(401).json({
       success: false,
       message:
