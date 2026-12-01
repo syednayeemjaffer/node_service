@@ -1,12 +1,13 @@
-FROM node:27.0.0-alpha.0.2.0-trixie-slim
-
+FROM node:20-alpine AS production
 WORKDIR /app
 
-COPY  package*.json ./
-RUN npm install
+COPY package*.json ./
+RUN npm ci --omit=dev
 
+# Copy the built app from the builder stage
 COPY . .
 
-EXPOSE 3001
+EXPOSE 3000
 
-CMD [ "npm","start" ]
+# Start the app
+CMD [ "npm" , "start" ]
